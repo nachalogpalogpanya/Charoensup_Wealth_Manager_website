@@ -1,0 +1,292 @@
+export const ROLE_PERMISSIONS = {
+  admin: {
+    title: "Admin / Owner (เจ้าของกิจการ / ผู้ดูแลระบบ)",
+    badgeColor: "bg-purple-100 text-purple-700 border-purple-300",
+    canViewProducts: true,
+    canEditProducts: true,
+    canDeleteProducts: true,
+    canViewCustomers: true,
+    canEditCustomers: true,
+    canDeleteCustomers: true,
+    canViewInventory: true,
+    canStockInAdjust: true,
+    canConfirmFulfill: true,
+    canViewHistoryStock: true,
+    canCreateQT: true,
+    canCreateDORC: true,
+    canCreateINV: true,
+    canSetVatAndTerms: true,
+    canCancelDocs: true,
+    canViewSalesReports: true,
+    canViewMoMYoY: true,
+    canManageUsers: true,
+  },
+  sales: {
+    title: "แผนกขาย (Sales)",
+    badgeColor: "bg-emerald-100 text-emerald-700 border-emerald-300",
+    canViewProducts: true,
+    canEditProducts: false,
+    canDeleteProducts: false,
+    canViewCustomers: true,
+    canEditCustomers: true,
+    canDeleteCustomers: false,
+    canViewInventory: true,
+    canStockInAdjust: false,
+    canConfirmFulfill: true,
+    canViewHistoryStock: false,
+    canCreateQT: true,
+    canCreateDORC: true,
+    canCreateINV: true,
+    canSetVatAndTerms: true,
+    canCancelDocs: false,
+    canViewSalesReports: true,
+    canViewMoMYoY: false,
+    canManageUsers: false,
+  },
+  warehouse: {
+    title: "แผนกคลังสินค้า (Warehouse)",
+    badgeColor: "bg-amber-100 text-amber-700 border-amber-300",
+    canViewProducts: true,
+    canEditProducts: true,
+    canDeleteProducts: false,
+    canViewCustomers: true,
+    canEditCustomers: false,
+    canDeleteCustomers: false,
+    canViewInventory: true,
+    canStockInAdjust: true,
+    canConfirmFulfill: true,
+    canViewHistoryStock: true,
+    canCreateQT: false,
+    canCreateDORC: true,
+    canCreateINV: false,
+    canSetVatAndTerms: false,
+    canCancelDocs: false,
+    canViewSalesReports: false,
+    canViewMoMYoY: false,
+    canManageUsers: false,
+  },
+  accounting: {
+    title: "แผนกบัญชีและการเงิน (Accounting)",
+    badgeColor: "bg-blue-100 text-blue-700 border-blue-300",
+    canViewProducts: true,
+    canEditProducts: false,
+    canDeleteProducts: false,
+    canViewCustomers: true,
+    canEditCustomers: true,
+    canDeleteCustomers: false,
+    canViewInventory: true,
+    canStockInAdjust: false,
+    canConfirmFulfill: true,
+    canViewHistoryStock: true,
+    canCreateQT: true,
+    canCreateDORC: true,
+    canCreateINV: true,
+    canSetVatAndTerms: true,
+    canCancelDocs: true,
+    canViewSalesReports: true,
+    canViewMoMYoY: true,
+    canManageUsers: false,
+  },
+  manager: {
+    title: "Manager / Supervisor (หัวหน้างาน)",
+    badgeColor: "bg-blue-100 text-blue-700 border-blue-300",
+    canViewProducts: true,
+    canEditProducts: true,
+    canDeleteProducts: false,
+    canViewCustomers: true,
+    canEditCustomers: true,
+    canDeleteCustomers: false,
+    canViewInventory: true,
+    canStockInAdjust: true,
+    canConfirmFulfill: true,
+    canViewHistoryStock: true,
+    canCreateQT: true,
+    canCreateDORC: true,
+    canCreateINV: true,
+    canSetVatAndTerms: true,
+    canCancelDocs: true,
+    canViewSalesReports: true,
+    canViewMoMYoY: true,
+    canManageUsers: false,
+  },
+  staff: {
+    title: "Staff / Cashier (พนักงานขาย/แคชเชียร์)",
+    badgeColor: "bg-emerald-100 text-emerald-700 border-emerald-300",
+    canViewProducts: true,
+    canEditProducts: false,
+    canDeleteProducts: false,
+    canViewCustomers: true,
+    canEditCustomers: true,
+    canDeleteCustomers: false,
+    canViewInventory: true,
+    canStockInAdjust: false,
+    canConfirmFulfill: true,
+    canViewHistoryStock: false,
+    canCreateQT: true,
+    canCreateDORC: true,
+    canCreateINV: false,
+    canSetVatAndTerms: false,
+    canCancelDocs: false,
+    canViewSalesReports: false,
+    canViewMoMYoY: false,
+    canManageUsers: false,
+  }
+};
+
+export const INITIAL_ACCOUNTS = [
+  {
+    username: "admin",
+    password: "123",
+    name: "คุณสมศรี มั่งคั่ง",
+    role: "admin",
+    roleTitle: "Admin / Owner (เจ้าของกิจการ)",
+    badgeColor: "bg-purple-100 text-purple-700 border-purple-300",
+    email: "somsri@charoensup.co.th",
+    phone: "081-999-8888"
+  },
+  {
+    username: "sales",
+    password: "123",
+    name: "คุณมานะ ขายดี",
+    role: "sales",
+    roleTitle: "แผนกขาย (Sales)",
+    badgeColor: "bg-emerald-100 text-emerald-700 border-emerald-300",
+    email: "sales@charoensup.co.th",
+    phone: "084-555-4444"
+  },
+  {
+    username: "warehouse",
+    password: "123",
+    name: "คุณสมศักดิ์ ชาญคลัง",
+    role: "warehouse",
+    roleTitle: "แผนกคลังสินค้า (Warehouse)",
+    badgeColor: "bg-amber-100 text-amber-700 border-amber-300",
+    email: "warehouse@charoensup.co.th",
+    phone: "089-777-6666"
+  },
+  {
+    username: "accounting",
+    password: "123",
+    name: "คุณพรทิพย์ บัญชีเป๊ะ",
+    role: "accounting",
+    roleTitle: "แผนกบัญชี (Accounting)",
+    badgeColor: "bg-blue-100 text-blue-700 border-blue-300",
+    email: "accounting@charoensup.co.th",
+    phone: "086-123-4567"
+  }
+];
+
+export const INITIAL_CATEGORIES = [
+  "ปากกาและเครื่องเขียน",
+  "กระดาษและสมุด",
+  "แฟ้มและอุปกรณ์จัดเก็บ",
+  "เทป กาว และเครื่องเย็บ"
+];
+
+export const INITIAL_PRODUCTS = [
+  { id: "P001", name: "ปากกาลูกลื่นสีน้ำเงิน 0.5มม. (แพ็ค 12 ด้าม)", category: "ปากกาและเครื่องเขียน", unit: "แพ็ค", cost: 45, price: 65, stock: 180, minStock: 30 },
+  { id: "P002", name: "ปากกาเจลลบได้ คละสี (แพ็ค 6 ด้าม)", category: "ปากกาและเครื่องเขียน", unit: "แพ็ค", cost: 120, price: 165, stock: 18, minStock: 25 },
+  { id: "P003", name: "ดินสอกด 2B + ไส้ (แพ็ค 10 ชุด)", category: "ปากกาและเครื่องเขียน", unit: "แพ็ค", cost: 180, price: 240, stock: 95, minStock: 20 },
+  { id: "P004", name: "ปากกาเน้นข้อความ พาสเทล (แพ็ค 5 สี)", category: "ปากกาและเครื่องเขียน", unit: "แพ็ค", cost: 60, price: 89, stock: 8, minStock: 20 },
+  { id: "P005", name: "กระดาษถ่ายเอกสาร A4 80g (แพ็ค 5 รีม)", category: "กระดาษและสมุด", unit: "แพ็ค", cost: 420, price: 540, stock: 320, minStock: 50 },
+  { id: "P006", name: "สมุดรายงานตราช้าง มีเส้น (แพ็ค 10 เล่ม)", category: "กระดาษและสมุด", unit: "แพ็ค", cost: 150, price: 210, stock: 85, minStock: 30 },
+  { id: "P007", name: "กระดาษโน้ตดัชนีมีกาว (แพ็ค 12 เล่ม)", category: "กระดาษและสมุด", unit: "แพ็ค", cost: 85, price: 125, stock: 45, minStock: 20 },
+  { id: "P008", name: "แฟ้มห่วง A4 สัน 2 นิ้ว (แพ็ค 6 เล่ม)", category: "แฟ้มและอุปกรณ์จัดเก็บ", unit: "แพ็ค", cost: 210, price: 290, stock: 65, minStock: 20 },
+  { id: "P009", name: "ลวดเย็บกระดาษ No.10 (แพ็ค 24 กล่อง)", category: "เทป กาว และเครื่องเย็บ", unit: "แพ็ค", cost: 95, price: 140, stock: 110, minStock: 25 },
+  { id: "P010", name: "เทปใสปิดกล่อง 2 นิ้ว (แพ็ค 6 ม้วน)", category: "เทป กาว และเครื่องเย็บ", unit: "แพ็ค", cost: 110, price: 160, stock: 12, minStock: 30 }
+];
+
+export const INITIAL_CUSTOMERS = [
+  { id: "C001", name: "บจก. ภูเก็ตศึกษาภัณฑ์", address: "12/4 ถ.เทพกระษัตรี ต.ตลาดใหญ่ อ.เมือง จ.ภูเก็ต 83000", taxId: "0835562001234", phone: "076-215888", creditTerm: "30 วัน", vatType: "inclusive" },
+  { id: "C002", name: "ร้านสมใจพาณิชย์ ป่าตอง", address: "88/2 ถ.ราษฎร์อุทิศ 200 ปี ต.ป่าตอง อ.กะทู้ จ.ภูเก็ต 83150", taxId: "0833355009876", phone: "081-8923456", creditTerm: "เงินสด", vatType: "none" },
+  { id: "C003", name: "หจก. อันดามัน ออฟฟิศ ซัพพลาย", address: "55/9 ม.5 ต.รัษฎา อ.เมือง จ.ภูเก็ต 83000", taxId: "0833548002341", phone: "076-374112", creditTerm: "45 วัน", vatType: "exclusive" },
+  { id: "C004", name: "โรงเรียนขจรเกียรติพัฒนา (แผนกพัสดุ)", address: "100/1 ถ.วิชิตสงคราม ต.กะทู้ อ.กะทู้ จ.ภูเก็ต 83120", taxId: "0994000123456", phone: "076-684444", creditTerm: "30 วัน", vatType: "inclusive" }
+];
+
+export const INITIAL_DOCUMENTS = [
+  {
+    id: "DOC-2611-001",
+    code: "QT-2611-0089",
+    type: "QT",
+    typeName: "ใบเสนอราคา",
+    date: "2026-11-15",
+    customer: INITIAL_CUSTOMERS[0],
+    items: [
+      { productId: "P005", name: "กระดาษถ่ายเอกสาร A4 80g (แพ็ค 5 รีม)", qty: 20, price: 540, total: 10800 },
+      { productId: "P001", name: "ปากกาลูกลื่นสีน้ำเงิน 0.5มม. (แพ็ค 12 ด้าม)", qty: 15, price: 65, total: 975 }
+    ],
+    vatType: "inclusive",
+    subtotal: 11775,
+    vatRate: 7,
+    vatAmount: 770.33,
+    grandTotal: 11775,
+    paymentTerms: "เครดิต 30 วัน",
+    status: "รออนุมัติ",
+    fulfillmentStatus: "รอส่งมอบ"
+  },
+  {
+    id: "DOC-2611-002",
+    code: "INV-2611-0042",
+    type: "INV",
+    typeName: "ใบวางบิล / ใบแจ้งหนี้",
+    date: "2026-11-14",
+    customer: INITIAL_CUSTOMERS[2],
+    items: [
+      { productId: "P008", name: "แฟ้มห่วง A4 สัน 2 นิ้ว (แพ็ค 6 เล่ม)", qty: 10, price: 290, total: 2900 },
+      { productId: "P006", name: "สมุดรายงานตราช้าง มีเส้น (แพ็ค 10 เล่ม)", qty: 25, price: 210, total: 5250 }
+    ],
+    vatType: "exclusive",
+    subtotal: 8150,
+    vatRate: 7,
+    vatAmount: 570.50,
+    grandTotal: 8720.50,
+    paymentTerms: "แบ่ง 2 งวด (มัดจำ 50%, ที่เหลือ 30 วัน)",
+    status: "รอชำระเงิน",
+    fulfillmentStatus: "ส่งครบแล้ว"
+  },
+  {
+    id: "DOC-2611-003",
+    code: "DO-2611-0038",
+    type: "DO",
+    typeName: "ใบส่งสินค้า",
+    date: "2026-11-15",
+    customer: INITIAL_CUSTOMERS[1],
+    items: [
+      { productId: "P010", name: "เทปใสปิดกล่อง 2 นิ้ว (แพ็ค 6 ม้วน)", orderedQty: 25, fulfilledQty: 12, backorderQty: 13, price: 160, total: 1920 }
+    ],
+    vatType: "inclusive",
+    subtotal: 1920,
+    vatRate: 7,
+    vatAmount: 125.61,
+    grandTotal: 1920,
+    paymentTerms: "เก็บเงินสดปลายทาง",
+    status: "ส่งตามสต็อกที่มี (ขาดส่ง 13 แพ็ค)",
+    fulfillmentStatus: "ส่งเท่าที่มีในสต็อกจริง"
+  },
+  {
+    id: "DOC-2611-004",
+    code: "RC-2611-0025",
+    type: "RC",
+    typeName: "ใบเสร็จรับเงิน",
+    date: "2026-11-13",
+    customer: INITIAL_CUSTOMERS[3],
+    items: [
+      { productId: "P003", name: "ดินสอกด 2B + ไส้ (แพ็ค 10 ชุด)", qty: 30, price: 240, total: 7200 }
+    ],
+    vatType: "none",
+    subtotal: 7200,
+    vatRate: 0,
+    vatAmount: 0,
+    grandTotal: 7200,
+    paymentTerms: "โอนชำระเงินเรียบร้อย",
+    status: "เสร็จสิ้น",
+    fulfillmentStatus: "ส่งครบแล้ว"
+  }
+];
+
+export const INITIAL_STOCK_LOGS = [
+  { id: "L001", date: "2026-11-15 10:30", type: "Stock In", productId: "P005", productName: "กระดาษ A4 80g", qty: 100, unit: "แพ็ค", user: "คุณสมศักดิ์ (Manager)", ref: "PO-0912", notes: "รับเข้าจากโรงงาน Double A" },
+  { id: "L002", date: "2026-11-15 11:45", type: "Stock Out", productId: "P010", productName: "เทปใสปิดกล่อง 2 นิ้ว", qty: 12, unit: "แพ็ค", user: "คุณมานะ (Staff)", ref: "DO-2611-0038", notes: "ขายส่งร้านสมใจพาณิชย์ (ส่งเท่าที่มี)" },
+  { id: "L003", date: "2026-11-14 16:00", type: "Adjust", productId: "P002", productName: "ปากกาเจลลบได้", qty: -2, unit: "แพ็ค", user: "คุณสมศรี (Admin)", ref: "ADJ-2611", notes: "กล่องชำรุดเสียหายระหว่างขนย้าย" },
+  { id: "L004", date: "2026-11-14 09:15", type: "Stock In", productId: "P001", productName: "ปากกาลูกลื่นน้ำเงิน", qty: 50, unit: "แพ็ค", user: "คุณสมศักดิ์ (Manager)", ref: "PO-0910", notes: "เติมสต็อกประจำสัปดาห์" }
+];

@@ -14,9 +14,16 @@ import {
   ChevronDown,
   Building2,
   ExternalLink,
-  LogOut
+  LogOut,
+  CheckCircle2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useApp } from '../context/AppContext';
+import CreateDocumentModal from '../components/modals/CreateDocumentModal';
+import StockInModal from '../components/modals/StockInModal';
+import NewProductModal from '../components/modals/NewProductModal';
+import FulfillmentModal from '../components/modals/FulfillmentModal';
+import PrintDocumentModal from '../components/modals/PrintDocumentModal';
 
 const navigationItems = [
   {
@@ -68,6 +75,16 @@ export default function MainLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const { currentUser, logout } = useAuth();
+  const {
+    showNewDocModal, setShowNewDocModal,
+    editingDoc, setEditingDoc,
+    showStockInModal, setShowStockInModal,
+    showNewProductModal, setShowNewProductModal,
+    showFulfillmentModal, setShowFulfillmentModal,
+    showPrintDocModal, setShowPrintDocModal,
+    toastMessage,
+    handleSaveDocument,
+  } = useApp();
 
   if (!currentUser) {
     return <Navigate to="/login" replace state={{ from: location }} />;
@@ -79,6 +96,7 @@ export default function MainLayout() {
   };
 
   return (
+    <>
     <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row text-slate-800 font-sans">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
@@ -253,5 +271,42 @@ export default function MainLayout() {
         </footer>
       </div>
     </div>
+
+    {/* ── Modals (rendered at root level, controlled via AppContext) ── */}
+    {(showNewDocModal || editingDoc) && (
+      <CreateDocumentModal
+        isOpen={!!(showNewDocModal || editingDoc)}
+        editingDoc={editingDoc}
+        onClose={() => { setShowNewDocModal(false); setEditingDoc(null); }}
+        onSave={handleSaveDocument}
+      />
+    )}
+    {showStockInModal && (
+      <StockInModal onClose={() => setShowStockInModal(false)} />
+    )}
+    {showNewProductModal && (
+      <NewProductModal onClose={() => setShowNewProductModal(false)} />
+    )}
+    {showFulfillmentModal && (
+      <FulfillmentModal
+        doc={showFulfillmentModal}
+        onClose={() => setShowFulfillmentModal(null)}
+      />
+    )}
+    {showPrintDocModal && (
+      <PrintDocumentModal
+        doc={showPrintDocModal}
+        onClose={() => setShowPrintDocModal(null)}
+      />
+    )}
+
+    {/* ── Toast Notification ── */}
+    {toastMessage && (
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-2xl animate-fade-in">
+        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <span>{toastMessage}</span>
+      </div>
+    )}
+  </>
   );
 }
